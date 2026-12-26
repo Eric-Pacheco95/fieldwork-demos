@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three interactive tools by Eric Pacheco for receipt matching, incident review and technical account management. Built with synthetic data.">
+  <title>Fieldwork · Eric Pacheco</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="review.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 36 36">
+      <path fill="currentColor" stroke="none" d="M2 11 18 2l16 9-16 9ZM2 15l14 8v5L2 20Zm32 0-14 8v5l14-8ZM2 24l14 8v4L2 28Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-receipts" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h4"/></symbol>
+    <symbol id="i-incident" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="i-accounts" viewBox="0 0 24 24"><path d="M9 6h12M9 12h9M9 18h5M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+  </defs>
+</svg>
+<div class="frame">
+  <header class="mast">
+    <div class="identity">
+      <svg class="brand" aria-hidden="true"><use href="#i-mark"/></svg>
+      <strong>Fieldwork</strong><span class="author">Eric Pacheco</span>
+    </div>
+    <div class="links">
+      <a href="https://github.com/Eric-Pacheco95/fieldwork-demos">Source<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="https://www.linkedin.com/in/eric-pacheco-ep/">LinkedIn<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Choose a demo">
+      <a href="#receipts"><svg aria-hidden="true"><use href="#i-receipts"/></svg>Receipts</a>
+      <a href="#incident"><svg aria-hidden="true"><use href="#i-incident"/></svg>Incident review</a>
+      <a href="#accounts"><svg aria-hidden="true"><use href="#i-accounts"/></svg>Account priority</a>
+    </nav>
+    <section class="intro" aria-labelledby="question">
+      <h1 id="question">Can Finance close the batch?</h1>
+      <p id="lead">Two invoices, two receipts. Each invoice needs its own receipt by 10:00 UTC.</p>
+    </section>
+    <noscript>The examples require JavaScript. You can also run the checks locally with Node.js.</noscript>
+    <div class="work">
+      <section class="desk" aria-labelledby="case-name">
+        <div class="bar">
+          <h2 id="case-name">Receipt matching</h2>
+          <button id="reset" type="button"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        </div>
+        <div id="diagram"></div>
+        <div class="controls" id="controls"></div>
+      </section>
+      <section class="result" aria-label="Decision and next step">
+        <div id="verdict" aria-live="polite" aria-atomic="true"></div>
+        <div class="share">
+          <button type="button" id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy handoff</span></button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <label class="manual" hidden>Handoff text<textarea rows="5" readonly></textarea></label>
+      </section>
+    </div>
+    <div class="explain">
+      <div><h2>Try this</h2><p id="experiment"></p></div>
+      <div><h2>How it works</h2><p id="rules"></p></div>
+    </div>
+    <details>
+      <summary><svg aria-hidden="true"><use href="#i-braces"/></svg>Inspect input and result<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <div class="payloads">
+        <div><h3>Input</h3><pre id="input" tabindex="0"></pre></div>
+        <div><h3>Result</h3><pre id="result" tabindex="0"></pre></div>
+      </div>
+    </details>
+  </main>
+  <footer><span>Independent demos by Eric Pacheco</span><span>Synthetic data · Runs locally</span></footer>
+</div>
+</body>
+</html>
